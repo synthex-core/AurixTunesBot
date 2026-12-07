@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: aurix-tunes-bot
+    runtime: docker
+    plan: free
+    envVars:
+      - key: API_ID
+        sync: false
+      - key: API_HASH
+        sync: false
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_ID
+        value: "8999306208"
+      - key: MONGO_DB_URI
+        sync: false
+      - key: LOG_GROUP_ID
+        sync: false
+      - key: STRING_SESSION
+        sync: false
+      - key: SUPPORT_CHANNEL
+        value: "https://t.me/AurixTunesUpdates"
+      - key: SUPPORT_GROUP
+        value: "https://t.me/AurixTunesSupport"
+      - key: COOKIES_URL
+        sync: false

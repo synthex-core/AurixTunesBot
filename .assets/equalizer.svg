@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 56" width="100%" height="56">
+  <defs>
+    <linearGradient id="barWhite" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#6c7382"/>
+    </linearGradient>
+    <style>
+      .b { fill: url(#barWhite); transform-origin: bottom; animation: eq 0.9s ease-in-out infinite alternate; }
+      @keyframes eq { 0% { transform: scaleY(0.22); opacity: 0.55; } 100% { transform: scaleY(1); opacity: 1; } }
+    </style>
+  </defs>
+  <rect width="360" height="56" rx="10" fill="#07080b" stroke="#23262e" stroke-width="1"/>
+  <g transform="translate(26, 8)">
+    <rect class="b" x="0" y="10" width="6" height="30" rx="3" style="animation-delay:0.05s"/>
+    <rect class="b" x="14" y="4" width="6" height="36" rx="3" style="animation-delay:0.20s"/>
+    <rect class="b" x="28" y="14" width="6" height="26" rx="3" style="animation-delay:0.35s"/>
+    <rect class="b" x="42" y="2" width="6" height="38" rx="3" style="animation-delay:0.12s"/>
+    <rect class="b" x="56" y="8" width="6" height="32" rx="3" style="animation-delay:0.45s"/>
+    <rect class="b" x="70" y="12" width="6" height="28" rx="3" style="animation-delay:0.25s"/>
+    <rect class="b" x="84" y="3" width="6" height="37" rx="3" style="animation-delay:0.55s"/>
+    <rect class="b" x="98" y="9" width="6" height="31" rx="3" style="animation-delay:0.15s"/>
+    <rect class="b" x="112" y="1" width="6" height="39" rx="3" style="animation-delay:0.40s"/>
+    <rect class="b" x="126" y="7" width="6" height="33" rx="3" style="animation-delay:0.60s"/>
+    <rect class="b" x="140" y="4" width="6" height="36" rx="3" style="animation-delay:0.22s"/>
+    <rect class="b" x="154" y="11" width="6" height="29" rx="3" style="animation-delay:0.48s"/>
+    <rect class="b" x="168" y="2" width="6" height="38" rx="3" style="animation-delay:0.10s"/>
+    <rect class="b" x="182" y="8" width="6" height="32" rx="3" style="animation-delay:0.32s"/>
+    <rect class="b" x="196" y="13" width="6" height="27" rx="3" style="animation-delay:0.52s"/>
+    <rect class="b" x="210" y="3" width="6" height="37" rx="3" style="animation-delay:0.18s"/>
+    <rect class="b" x="224" y="9" width="6" height="31" rx="3" style="animation-delay:0.42s"/>
+    <rect class="b" x="238" y="5" width="6" height="35" rx="3" style="animation-delay:0.28s"/>
+    <rect class="b" x="252" y="11" width="6" height="29" rx="3" style="animation-delay:0.58s"/>
+    <rect class="b" x="266" y="4" width="6" height="36" rx="3" style="animation-delay:0.14s"/>
+    <rect class="b" x="280" y="8" width="6" height="32" rx="3" style="animation-delay:0.38s"/>
+    <rect class="b" x="294" y="12" width="6" height="28" rx="3" style="animation-delay:0.24s"/>
+  </g>
+</svg>

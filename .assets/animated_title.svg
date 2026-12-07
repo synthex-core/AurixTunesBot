@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 74" width="100%" height="74">
+  <defs>
+    <linearGradient id="nfBg" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#050507"/>
+      <stop offset="50%" stop-color="#111216"/>
+      <stop offset="100%" stop-color="#050507"/>
+    </linearGradient>
+    <linearGradient id="silverText" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#9aa1ad"/>
+      <stop offset="50%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#9aa1ad"/>
+    </linearGradient>
+    <style>
+      @keyframes flashPulse {
+        0%, 100% { filter: drop-shadow(0 0 3px rgba(255,255,255,0.45)); opacity: 0.92; }
+        50% { filter: drop-shadow(0 0 10px rgba(255,255,255,0.95)); opacity: 1; }
+      }
+      .title {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        font-size: 32px;
+        font-weight: 700;
+        letter-spacing: 5px;
+        fill: url(#silverText);
+        animation: flashPulse 2.8s ease-in-out infinite;
+      }
+    </style>
+  </defs>
+  <rect x="2" y="2" width="796" height="70" rx="12" fill="url(#nfBg)" stroke="#2a2d35" stroke-width="1.2"/>
+  <line x1="40" y1="64" x2="760" y2="64" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1"/>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" class="title">˹ ᴀᴜʀɪx ᴛᴜɴᴇs ˼</text>
+</svg>

@@ -1,0 +1,12 @@
+#!/bin/bash
+if [ -n "$PORT" ]; then
+    python3 keep_alive.py &
+fi
+
+if [ -f ".venv/bin/python" ]; then
+    exec .venv/bin/python -m AurixTunes
+elif [ -f "venv/bin/python" ]; then
+    exec venv/bin/python -m AurixTunes
+else
+    exec python3 -m AurixTunes
+fi
