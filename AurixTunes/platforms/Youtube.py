@@ -391,7 +391,7 @@ async def _api_fast_cdn_download(link: str, is_video: bool = False) -> Optional[
         async with sess.get(
             f"{API_URL}/stream-url",
             params={"url": video_id, "type": "audio", "quality": "160", "api_key": API_KEY},
-            timeout=aiohttp.ClientTimeout(total=7.0),
+            timeout=aiohttp.ClientTimeout(total=22.0),
         ) as resp:
             if resp.status != 200:
                 return None
@@ -412,7 +412,7 @@ async def _api_fast_cdn_download(link: str, is_video: bool = False) -> Optional[
                     async for chunk in r2.content.iter_chunked(524288):
                         if chunk:
                             fp.write(chunk)
-            if os.path.isfile(part_path) and os.path.getsize(part_path) > 4096:
+            if os.path.isfile(part_path) and os.path.getsize(part_path) > 16384:
                 # JioSaavn CDN (.mp4/.m4a) is already clean faststart AAC -> skip FFmpeg for instant playback!
                 if "saavncdn.com" in str(direct_u).lower():
                     os.replace(part_path, out_path)
@@ -675,7 +675,7 @@ async def download_song(link: str) -> Optional[str]:
                             async for chunk in resp.content.iter_chunked(65536):
                                 if chunk:
                                     fp.write(chunk)
-                        if os.path.isfile(part_path) and os.path.getsize(part_path) > 4096:
+                        if os.path.isfile(part_path) and os.path.getsize(part_path) > 16384:
                             os.replace(part_path, out_path)
                             return out_path
             except Exception:

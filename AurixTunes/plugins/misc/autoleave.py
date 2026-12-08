@@ -1,120 +1,93 @@
 import asyncio
-import logging
 from datetime import datetime
-
 from pyrogram.enums import ChatType
-from pytgcalls.exceptions import NoActiveGroupCall as GroupCallNotFound
-
 import config
 from AurixTunes import app
-from AurixTunes.core.call import Aurix, autoend, counter
+from AurixTunes.core.call import Aurix, autoend
 from AurixTunes.misc import db
-from AurixTunes.utils.database import (
-    get_client,
-    is_active_chat,
-    is_autoend,
-    is_autoleave,
-    set_loop,
-)
-
-_EMPTY_STRIKES = {}
+from AurixTunes.utils.database import get_client, is_active_chat, is_autoend
 
 
 async def auto_leave():
-    while not await asyncio.sleep(900):
-        from AurixTunes.core.userbot import assistants
-
-        ender = await is_autoleave()
-        if not ender:
-            continue
-        for num in assistants:
-            client = await get_client(num)
-            left = 0
-            try:
-                async for i in client.get_dialogs():
-                    if i.chat.type in [
-                        ChatType.SUPERGROUP,
-                        ChatType.GROUP,
-                        ChatType.CHANNEL,
-                    ]:
-                        if i.chat.id != config.LOG_GROUP_ID:
-                            if left == 20:
-                                continue
-                            if not await is_active_chat(i.chat.id):
-                                try:
-                                    await client.leave_chat(i.chat.id)
-                                    left += 1
-                                except Exception as e:
-                                    logging.error(f"Error leaving chat {i.chat.id}: {e}")
+    if config.AUTO_LEAVING_ASSISTANT:
+        while not await asyncio.sleep(900):
+            from AurixTunes.core.userbot import assistants
+            for num in assistants:
+                client = await get_client(num)
+                left = 0
+                try:
+                    async for i in client.get_dialogs():
+                        if i.chat.type in [ChatType.SUPERGROUP, ChatType.GROUP, ChatType.CHANNEL]:
+                            if i.chat.id not in (config.LOG_GROUP_ID, -1001190342892, -1001733534088):
+                                if left == 20:
                                     continue
-            except Exception as e:
-                logging.error(f"Error processing dialogs: {e}")
-
-
-asyncio.create_task(auto_leave())
+                                if not await is_active_chat(i.chat.id):
+                                    try:
+                                        await client.leave_chat(i.chat.id)
+                                        left += 1
+                                    except Exception:
+                                        continue
+                except Exception:
+                    pass
 
 
 async def auto_end():
-    """
-    Safe auto_end:
-    - Actually respects timer expiration (previous bug ignored timer and killed songs at 60s!)
-    - Requires 3 consecutive empty checks (3+ minutes with zero listeners) before leaving VC
-    - Never kills an active song when listeners are present or get_participants glitches.
-    """
-    global autoend, counter
-    while True:
-        await asyncio.sleep(60)
-        try:
-            ender = await is_autoend()
-            if not ender:
-                continue
-            keys_to_remove = []
+    empty_since = {}
+    while not await asyncio.sleep(20):
+        # 1. Standard autoend timer
+        if await is_autoend():
             for chat_id in list(autoend.keys()):
                 timer = autoend.get(chat_id)
-                if not timer or datetime.now() < timer:
+                if not timer:
                     continue
-                if not await is_active_chat(chat_id):
-                    keys_to_remove.append(chat_id)
-                    _EMPTY_STRIKES.pop(chat_id, None)
-                    continue
-                nocall = False
-                try:
-                    participants = await Aurix.call_listeners(chat_id)
-                    users = len(participants) if participants is not None else 2
-                except GroupCallNotFound:
-                    users = 0
-                    nocall = True
-                except Exception:
-                    # On transient PyTgCalls error, assume listeners exist — NEVER kill the song!
-                    _EMPTY_STRIKES.pop(chat_id, None)
-                    continue
-
-                if users <= 1:
-                    strikes = _EMPTY_STRIKES.get(chat_id, 0) + 1
-                    _EMPTY_STRIKES[chat_id] = strikes
-                    if strikes < 3 and not nocall:
+                if datetime.now() > timer:
+                    if not await is_active_chat(chat_id):
+                        autoend.pop(chat_id, None)
                         continue
-                    await set_loop(chat_id, 0)
-                    keys_to_remove.append(chat_id)
-                    _EMPTY_STRIKES.pop(chat_id, None)
+                    autoend.pop(chat_id, None)
+                    try:
+                        await Aurix.stop_stream(chat_id)
+                    except Exception:
+                        continue
+                    try:
+                        await app.send_message(
+                            chat_id,
+                            "» ʙᴏᴛ ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ ʟᴇғᴛ ᴠɪᴅᴇᴏᴄʜᴀᴛ ʙᴇᴄᴀᴜsᴇ ɴᴏ ᴏɴᴇ ᴡᴀs ʟɪsᴛᴇɴɪɴɢ.",
+                        )
+                    except Exception:
+                        continue
+
+        # 2. Auto-leave silent/stuck/empty VCs after 60s
+        for chat_id in list(db.keys()):
+            if not db.get(chat_id):
+                if await is_active_chat(chat_id):
                     try:
                         await Aurix.stop_stream(chat_id)
                     except Exception:
                         pass
-                    try:
-                        if not nocall:
+                empty_since.pop(chat_id, None)
+                continue
+            try:
+                from AurixTunes.utils.database import group_assistant
+                ass = await group_assistant(Aurix, chat_id)
+                participants = await ass.get_participants(chat_id)
+                if participants is not None and len(participants) <= 1:
+                    first = empty_since.setdefault(chat_id, datetime.now())
+                    if (datetime.now() - first).total_seconds() >= 60:
+                        empty_since.pop(chat_id, None)
+                        await Aurix.stop_stream(chat_id)
+                        try:
                             await app.send_message(
                                 chat_id,
-                                "» ʙᴏᴛ ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ ʟᴇғᴛ ᴠɪᴅᴇᴏᴄʜᴀᴛ ʙᴇᴄᴀᴜsᴇ ɴᴏ ᴏɴᴇ ᴡᴀs ʟɪsᴛᴇɴɪɴɢ ᴏɴ ᴠɪᴅᴇᴏᴄʜᴀᴛ.",
+                                "» ɴᴏ ʟɪsᴛᴇɴᴇʀs ɪɴ ᴠɪᴅᴇᴏᴄʜᴀᴛ — ᴀssɪsᴛᴀɴᴛ ʟᴇғᴛ ᴀᴜᴛᴏᴍᴀᴛɪᴄᴀʟʟʏ.",
                             )
-                    except Exception:
-                        pass
+                        except Exception:
+                            pass
                 else:
-                    _EMPTY_STRIKES.pop(chat_id, None)
-            for chat_id in keys_to_remove:
-                autoend.pop(chat_id, None)
-        except Exception as e:
-            logging.info(e)
+                    empty_since.pop(chat_id, None)
+            except Exception:
+                pass
 
 
+asyncio.create_task(auto_leave())
 asyncio.create_task(auto_end())
