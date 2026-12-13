@@ -22,7 +22,7 @@ DURATION_LIMIT_MIN = int(getenv("DURATION_LIMIT", 1700))
 LOG_GROUP_ID = int(getenv("LOG_GROUP_ID", "0"))
 
 # Get this value from @MissRose_Bot on Telegram by /id
-OWNER_ID = int(getenv("OWNER_ID", "8999306208"))
+OWNER_ID = int(getenv("OWNER_ID", "8218782117"))
 
 ## Fill these variables if you're deploying on heroku.
 # Your heroku app name
