@@ -144,7 +144,7 @@ docker run -d --name aurixtunes --restart always --env-file .env aurixtunes
 </p>
 
 <p align="center">
-  <b>👑 ᴅᴇᴠᴇʟᴏᴘᴇᴅ &amp; ᴍᴀɪɴᴛᴀɪɴᴇᴅ ʙʏ <a href="tg://user?id=8218782117">#한지성 qပᴉ𝘊𝝹.</a></b>
+  <b>👑 ᴅᴇᴠᴇʟᴏᴘᴇᴅ &amp; ᴍᴀɪɴᴛᴀɪɴᴇᴅ ʙʏ <a href="tg://user?id=8218782117">ᴍᴇᴏᴡʜʜ</a></b>
 </p>
 
 <p align="center">
