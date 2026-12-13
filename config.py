@@ -41,8 +41,8 @@ GIT_TOKEN = getenv(
     "GIT_TOKEN", None
 )  # Fill this variable if your upstream repository is private
 
-SUPPORT_CHANNEL = getenv("SUPPORT_CHANNEL", "https://t.me/AurixTunesUpdates")
-SUPPORT_GROUP = getenv("SUPPORT_GROUP", "https://t.me/AurixTunesSupport")
+SUPPORT_CHANNEL = getenv("SUPPORT_CHANNEL", "https://t.me/AurixTunesNews")
+SUPPORT_GROUP = getenv("SUPPORT_GROUP", "https://t.me/AurixTunesChat")
 GITHUB_REPO = getenv("GITHUB_REPO", "https://github.com/Synthex-core/AurixTunesBot")
 
 # Set this to True if you want the assistant to automatically leave chats after an interval

@@ -11,7 +11,7 @@ services:
       - key: BOT_TOKEN
         sync: false
       - key: OWNER_ID
-        value: "8999306208"
+        value: "8218782117"
       - key: MONGO_DB_URI
         sync: false
       - key: LOG_GROUP_ID
@@ -19,8 +19,8 @@ services:
       - key: STRING_SESSION
         sync: false
       - key: SUPPORT_CHANNEL
-        value: "https://t.me/AurixTunesUpdates"
+        value: "https://t.me/AurixTunesNews"
       - key: SUPPORT_GROUP
-        value: "https://t.me/AurixTunesSupport"
+        value: "https://t.me/AurixTunesChat"
       - key: COOKIES_URL
         sync: false

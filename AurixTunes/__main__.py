@@ -169,7 +169,7 @@ async def init():
     from AurixTunes.platforms.Youtube import API_URL, API_KEY
     LOGGER("AurixTunes").info(f"API_URL status: {API_URL or 'NOT SET'} | API_KEY={'SET' if API_KEY else 'EMPTY'}")
     LOGGER("AurixTunes").info(
-        "Aurix Tunes Started Successfully.\n\nUpdates: @AurixTunesUpdates | Support: @AurixTunesSupport"
+        "Aurix Tunes Started Successfully.\n\nUpdates: @AurixTunesNews | Support: @AurixTunesChat"
     )
     await idle()
     await app.stop()
