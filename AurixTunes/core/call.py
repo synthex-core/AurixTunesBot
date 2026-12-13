@@ -96,7 +96,16 @@ async def _prefetch_next(chat_id: int):
 
 
 async def _master_local_audio(path: str, video: bool = False) -> str:
-    return path
+    if video or not path or path.startswith("http") or not os.path.isfile(path): return path
+    import hashlib,glob;d="/dev/shm/pcm";os.makedirs(d,exist_ok=True)
+    o=f"{d}/{hashlib.md5(path.encode()).hexdigest()}.wav"
+    if os.path.isfile(o) and os.path.getsize(o)>9999: return o
+    p=await asyncio.create_subprocess_exec("ffmpeg","-y","-loglevel","error","-i",path,"-vn","-af","aresample=48000:async=1:first_pts=0,alimiter=limit=0.95:attack=5:release=50","-ar","48000","-ac","2","-c:a","pcm_s16le",o)
+    await p.communicate()
+    for x in sorted(glob.glob(f"{d}/*.wav"),key=os.path.getmtime)[:-20]:
+        try: os.remove(x)
+        except: pass
+    return o if os.path.isfile(o) and os.path.getsize(o)>9999 else path
 
 
 def _make_stream(path: str, video: bool = False, ffmpeg_params: str = None):
