@@ -11,9 +11,9 @@
 </p>
 
 <p align="center">
-  <a href="https://t.me/AurixTunesBot"><img src="https://img.shields.io/badge/OPEN%20BOT-%40AurixTunesBot-0a0a0c?style=for-the-badge&logo=telegram&logoColor=white&labelColor=181a20" alt="Open Bot" /></a>
-  <a href="https://t.me/AurixTunesUpdates"><img src="https://img.shields.io/badge/UPDATES-%40AurixTunesUpdates-0a0a0c?style=for-the-badge&logo=telegram&logoColor=white&labelColor=181a20" alt="Updates" /></a>
-  <a href="https://t.me/AurixTunesSupport"><img src="https://img.shields.io/badge/SUPPORT-%40AurixTunesSupport-0a0a0c?style=for-the-badge&logo=telegram&logoColor=white&labelColor=181a20" alt="Support" /></a>
+  <a href="https://t.me/AurixXTunesBot"><img src="https://img.shields.io/badge/OPEN%20BOT-%40AurixXTunesBot-0a0a0c?style=for-the-badge&logo=telegram&logoColor=white&labelColor=181a20" alt="Open Bot" /></a>
+  <a href="https://t.me/AurixTunesNews"><img src="https://img.shields.io/badge/UPDATES-%40AurixTunesNews-0a0a0c?style=for-the-badge&logo=telegram&logoColor=white&labelColor=181a20" alt="Updates" /></a>
+  <a href="https://t.me/AurixTunesChat"><img src="https://img.shields.io/badge/SUPPORT-%40AurixTunesChat-0a0a0c?style=for-the-badge&logo=telegram&logoColor=white&labelColor=181a20" alt="Support" /></a>
 </p>
 
 <p align="center">
@@ -111,7 +111,7 @@
 | `API_ID` | ✅ ʏᴇs | ᴛᴇʟᴇɢʀᴀᴍ ᴀᴘɪ ɪᴅ ғʀᴏᴍ [my.telegram.org](https://my.telegram.org) |
 | `API_HASH` | ✅ ʏᴇs | ᴛᴇʟᴇɢʀᴀᴍ ᴀᴘɪ ʜᴀsʜ ғʀᴏᴍ [my.telegram.org](https://my.telegram.org) |
 | `BOT_TOKEN` | ✅ ʏᴇs | ʙᴏᴛ ᴛᴏᴋᴇɴ ғʀᴏᴍ [@BotFather](https://t.me/BotFather) |
-| `OWNER_ID` | ✅ ʏᴇs | ᴏᴡɴᴇʀ ᴜsᴇʀ ɪᴅ (`8999306208`) |
+| `OWNER_ID` | ✅ ʏᴇs | ᴏᴡɴᴇʀ ᴜsᴇʀ ɪᴅ (`8218782117`) |
 | `MONGO_DB_URI` | ✅ ʏᴇs | ᴍᴏɴɢᴏᴅʙ ᴀᴛʟᴀs ᴄᴏɴɴᴇᴄᴛɪᴏɴ ᴜʀɪ |
 | `LOG_GROUP_ID` | ✅ ʏᴇs | ᴘʀɪᴠᴀᴛᴇ ʟᴏɢ ɢʀᴏᴜᴘ ɪᴅ (`-100...`) |
 | `STRING_SESSION` | ✅ ʏᴇs | ᴘʏʀᴏɢʀᴀᴍ ᴠ2 ᴀssɪsᴛᴀɴᴛ sᴛʀɪɴɢ sᴇssɪᴏɴ |
@@ -134,9 +134,9 @@ docker run -d --name aurixtunes --restart always --env-file .env aurixtunes
   <img src=".assets/updates_support.svg" alt="Updates & Support" width="75%" />
 </p>
 
-- **🤖 ʙᴏᴛ :** [@AurixTunesBot](https://t.me/AurixTunesBot)
-- **📢 ᴜᴘᴅᴀᴛᴇs ᴄʜᴀɴɴᴇʟ :** [@AurixTunesUpdates](https://t.me/AurixTunesUpdates)
-- **💬 sᴜᴘᴘᴏʀᴛ ɢʀᴏᴜᴘ :** [@AurixTunesSupport](https://t.me/AurixTunesSupport)
+- **🤖 ʙᴏᴛ :** [@AurixXTunesBot](https://t.me/AurixXTunesBot)
+- **📢 ᴜᴘᴅᴀᴛᴇs ᴄʜᴀɴɴᴇʟ :** [@AurixTunesNews](https://t.me/AurixTunesNews)
+- **💬 sᴜᴘᴘᴏʀᴛ ɢʀᴏᴜᴘ :** [@AurixTunesChat](https://t.me/AurixTunesChat)
 - **📦 ɢɪᴛʜᴜʙ ʀᴇᴘᴏ :** [Synthex-core/AurixTunesBot](https://github.com/Synthex-core/AurixTunesBot)
 
 <p align="center">
@@ -144,7 +144,7 @@ docker run -d --name aurixtunes --restart always --env-file .env aurixtunes
 </p>
 
 <p align="center">
-  <b>👑 ᴅᴇᴠᴇʟᴏᴘᴇᴅ &amp; ᴍᴀɪɴᴛᴀɪɴᴇᴅ ʙʏ <a href="tg://user?id=8999306208">#한지성 qပᴉ𝘊𝝹.</a></b>
+  <b>👑 ᴅᴇᴠᴇʟᴏᴘᴇᴅ &amp; ᴍᴀɪɴᴛᴀɪɴᴇᴅ ʙʏ <a href="tg://user?id=8218782117">#한지성 qပᴉ𝘊𝝹.</a></b>
 </p>
 
 <p align="center">
